@@ -1,0 +1,76 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Users {
+  id         String   @id @default(uuid())
+  login      String   @unique @db.VarChar(255)
+  password   String   @db.VarChar(255)
+  role       String   @default("user") @db.VarChar(64)
+  isDeleted  Boolean  @default(false) @map("is_deleted")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  refreshTokens RefreshToken[]
+  userSessions  UserSessions[]
+  files         Files[]
+
+  @@map("users")
+}
+
+model RefreshToken {
+  id        String   @id @default(uuid())
+  token     String   @unique @db.VarChar(512)
+  expiresAt DateTime @map("expires_at")
+  isDeleted Boolean  @default(false) @map("is_deleted")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  userId    String   @map("user_id")
+  sessionId String   @map("session_id")
+  user      Users    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([sessionId])
+  @@map("refresh_tokens")
+}
+
+model UserSessions {
+  id           String   @id @default(uuid())
+  sessionId    String   @unique @map("session_id") @db.VarChar(255)
+  isActive     Boolean  @default(true) @map("is_active")
+  lastActivity DateTime @map("last_activity")
+  isDeleted    Boolean  @default(false) @map("is_deleted")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  userId String @map("user_id")
+  users  Users  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("user_sessions")
+}
+
+model Files {
+  id         String   @id @default(uuid())
+  name       String   @db.VarChar(1024)
+  extension  String   @db.VarChar(64)
+  mimeType   String   @map("mime_type") @db.VarChar(255)
+  size       Int
+  bucketName String   @map("bucket_name") @db.VarChar(255)
+  objectName String   @map("object_name") @db.VarChar(1024)
+  isDeleted  Boolean  @default(false) @map("is_deleted")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  createdById String @map("created_by")
+  createdBy   Users  @relation(fields: [createdById], references: [id], onDelete: Cascade)
+
+  @@index([createdById])
+  @@map("files")
+}

@@ -1,0 +1,31 @@
+{
+  "extends": "./tsconfig.json",
+  "exclude": [
+    "node_modules",
+    "test",
+    "dist",
+    "**/*spec.ts",
+    "src/app.controller.ts",
+    "src/app.service.ts",
+    "src/common/config/**",
+    "src/common/filters/**",
+    "src/common/interceptors/**",
+    "src/common/guards/auth.guard.ts",
+    "src/common/guards/google-oauth.guard.ts",
+    "src/common/services/logger/**",
+    "src/common/services/mail/**",
+    "src/common/services/redis/**",
+    "src/common/services/socket-gateway/**",
+    "src/modules/queue/**",
+    "src/modules/roles/**",
+    "src/modules/users/**",
+    "src/modules/auth/dto/auth-org-user.dto.ts",
+    "src/modules/auth/interfaces/google.interface.ts",
+    "src/modules/auth/services/google.service.ts",
+    "src/modules/auth/services/mail.service.ts",
+    "src/modules/auth/services/one-time-code.service.ts",
+    "src/modules/auth/strategies/google.strategy.ts",
+    "src/common/services/prisma/kysely.extension.ts",
+    "prisma/prisma.config.ts"
+  ]
+}
